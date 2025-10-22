@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Carnicería Pochito{% endblock %}</title>
+
+    <!-- Google Fonts 'Inter' -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Base CSS -->
+    <link href="{{ url_for('static', filename='css/base.css') }}" rel="stylesheet">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-gray-50 flex flex-col min-h-screen font-inter">
+
+    <!-- Header -->
+    <header class="bg-gray-900 shadow-lg sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center text-white">
+            <a href="{{ url_for('index') }}" class="text-3xl font-bold tracking-wider text-red-500 hover:text-red-400 transition transform hover:scale-105">
+                POCHITO <span class="text-lg text-gray-400 font-light hidden sm:inline">| Carnes </span>
+            </a>
+
+            <div class="flex space-x-4 items-center text-sm sm:text-base font-medium">
+                <a href="{{ url_for('index') }}" class="nav-link">Inicio</a>
+
+                <!-- NUEVO ENLACE: Nosotros -->
+                <a href="{{ url_for('nosotros') }}" class="nav-link">Nosotros</a>
+
+                <!-- Dropdown Tipos de Carne -->
+                <div class="relative group">
+                    <button class="nav-link flex items-center">
+                        Tipos de Carne
+                        <svg class="ml-1 h-5 w-5 transition-transform duration-300 group-hover:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+
+                    <div class="absolute right-0 mt-3 w-56 bg-white text-gray-800 rounded-xl shadow-2xl z-50 opacity-0 scale-95 transition-all duration-300 invisible group-hover:visible group-hover:opacity-100 group-hover:scale-100 border border-red-100/50">
+                        <div class="py-1 flex flex-col">
+                            <a href="{{ url_for('productos_res') }}" class="dropdown-item">Carne de Res / Vacuno</a>
+                            <a href="{{ url_for('productos_cerdo') }}" class="dropdown-item">Carne de Cerdo</a>
+                            <a href="{{ url_for('productos_pollo') }}" class="dropdown-item">Carne de Pollo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dropdown Todo para Asar -->
+                <div class="relative group">
+                    <button class="nav-link flex items-center">
+                        Todo para Asar
+                        <svg class="ml-1 h-5 w-5 transition-transform duration-300 group-hover:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+
+                    <div class="absolute right-0 mt-3 w-64 bg-white text-gray-800 rounded-xl shadow-2xl z-50 opacity-0 scale-95 transition-all duration-300 invisible group-hover:visible group-hover:opacity-100 group-hover:scale-100 border border-red-100/50">
+                        <div class="py-1 flex flex-col">
+                            <a href="#" class="dropdown-item">Cuchillos y utensilios</a>
+                            <a href="#" class="dropdown-item">Parrillas y soportes</a>
+                            <a href="#" class="dropdown-item">Limpieza y mantenimiento</a>
+                            <a href="#" class="dropdown-item">Combustible y encendido</a>
+                            <a href="#" class="dropdown-item">Equipos adicionales</a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="{{ url_for('pagos') }}" class="nav-link hidden md:inline">Métodos de Pago</a>
+
+                <a href="{{ url_for('carrito') }}" class="relative p-2 rounded-full hover:bg-gray-800 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span class="absolute top-0 right-0 inline-flex items-center justify-center w-5 h-5 text-xs font-bold bg-red-600 border-2 border-gray-900 rounded-full">0</span>
+                </a>
+
+                <a href="{{ url_for('login') }}" class="btn-primary ml-4">Login / Registro</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-6 text-center mt-auto border-t border-red-700/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="mb-1">&copy; {{ year }} Carnicería Pochito | Calidad y frescura garantizada.</p>
+            <div class="flex justify-center space-x-4 text-sm mt-2">
+                <a href="#" class="hover:text-red-500 transition duration-200">Términos y Condiciones</a>
+                <span class="text-gray-600">|</span>
+                <a href="#" class="hover:text-red-500 transition duration-200">Política de Privacidad</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
